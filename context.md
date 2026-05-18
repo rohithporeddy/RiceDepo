@@ -23,7 +23,7 @@ Admins can view all orders, change statuses, and see sales analytics.
 ## Environment Variables (`.env`)
 
 ```
-VITE_SUPABASE_URL=https://xqykvtxmgxztjqfrawfh.supabase.co
+VITE_SUPABASE_URL=https://rtplmyczdqwrphlodzeh.supabase.co
 VITE_SUPABASE_ANON_KEY=<anon key>
 ```
 

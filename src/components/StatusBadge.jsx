@@ -1,8 +1,8 @@
 const STYLES = {
-  placed:    { bg: 'rgba(59,130,246,0.15)',  border: 'rgba(59,130,246,0.3)',  color: '#60a5fa' },
-  confirmed: { bg: 'rgba(168,85,247,0.15)', border: 'rgba(168,85,247,0.3)', color: '#a78bfa' },
-  delivered: { bg: 'rgba(34,197,94,0.15)',  border: 'rgba(34,197,94,0.3)',  color: '#4ade80' },
-  cancelled: { bg: 'rgba(239,68,68,0.15)',  border: 'rgba(239,68,68,0.3)',  color: '#f87171' },
+  placed:    { bg: 'rgba(200,121,30,0.10)',  border: 'rgba(200,121,30,0.28)',  color: '#A06018' },
+  confirmed: { bg: 'rgba(100,60,160,0.08)',  border: 'rgba(100,60,160,0.22)',  color: '#6038A0' },
+  delivered: { bg: 'rgba(42,122,68,0.10)',   border: 'rgba(42,122,68,0.28)',   color: '#1A6030' },
+  cancelled: { bg: 'rgba(204,68,51,0.10)',   border: 'rgba(204,68,51,0.28)',   color: '#AA3020' },
 }
 
 export default function StatusBadge({ status }) {
@@ -10,7 +10,7 @@ export default function StatusBadge({ status }) {
   return (
     <span style={{
       background: s.bg, border: `1px solid ${s.border}`, color: s.color,
-      fontSize: '11px', fontWeight: '600', textTransform: 'uppercase',
+      fontSize: '11px', fontWeight: '700', textTransform: 'uppercase',
       letterSpacing: '1px', padding: '3px 10px', borderRadius: '999px',
       whiteSpace: 'nowrap',
     }}>

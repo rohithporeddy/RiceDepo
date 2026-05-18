@@ -2,6 +2,9 @@
 
 body {
   margin: 0;
+  background: #F7F3EC;
+  color: #1C1208;
+  font-family: system-ui, -apple-system, sans-serif;
 }
 
 #root {
@@ -9,7 +12,12 @@ body {
 }
 
 .phone-input::placeholder {
-  color: #374151;
+  color: #BCA882;
+}
+
+/* Inputs — light theme focus ring */
+input:focus, select:focus, textarea:focus {
+  outline: none;
 }
 
 /* Add to Cart button — idle state */

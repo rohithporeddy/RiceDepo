@@ -10,87 +10,67 @@ export default function Products() {
   const [error, setError] = useState(null)
   const navigate = useNavigate()
 
-  useEffect(() => {
-    fetchProducts()
-  }, [])
+  useEffect(() => { fetchProducts() }, [])
 
   async function fetchProducts() {
     setLoading(true)
     setError(null)
-
     const { data, error } = await supabase
       .from('products')
       .select('*')
       .eq('is_active', true)
-
-    if (error) {
-      setError(error.message)
-    } else {
-      setProducts(data || [])
-    }
+    if (error) setError(error.message)
+    else setProducts(data || [])
     setLoading(false)
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: '#080a14' }}>
-
+    <div style={{ minHeight: '100vh', background: '#F7F3EC' }}>
       <Navbar />
 
-      {/* Page content */}
       <main style={{ maxWidth: '1100px', margin: '0 auto', padding: '40px 24px' }}>
 
         {/* Heading */}
-        <h1 style={{
-          color: '#ffffff',
-          fontSize: '32px',
-          fontWeight: '900',
-          letterSpacing: '-0.5px',
-          margin: '0 0 8px',
-        }}>
-          Products
-        </h1>
-        <p style={{ color: '#4b5563', fontSize: '14px', margin: '0 0 40px' }}>
-          Select a product and quantity to add to your cart
-        </p>
+        <div style={{ marginBottom: '36px' }}>
+          <h1 style={{ color: '#1C1208', fontSize: '30px', fontWeight: '900', letterSpacing: '-0.5px', margin: '0 0 6px' }}>
+            Our Products
+          </h1>
+          <p style={{ color: '#9C8A6A', fontSize: '14px', margin: 0 }}>
+            Select a variety and quantity to add to your cart
+          </p>
+        </div>
 
-        {/* Loading state */}
+        {/* Loading */}
         {loading && (
           <div style={{ textAlign: 'center', padding: '80px 0' }}>
             <div style={{
-              width: '40px',
-              height: '40px',
-              border: '3px solid #1e2236',
-              borderTop: '3px solid #3b82f6',
+              width: '40px', height: '40px',
+              border: '3px solid #E4D8C4',
+              borderTop: '3px solid #C8791E',
               borderRadius: '50%',
               margin: '0 auto 16px',
               animation: 'spin 0.8s linear infinite',
             }} />
-            <p style={{ color: '#4b5563', fontSize: '14px' }}>Loading products...</p>
+            <p style={{ color: '#9C8A6A', fontSize: '14px' }}>Loading products…</p>
           </div>
         )}
 
-        {/* Error state */}
+        {/* Error */}
         {!loading && error && (
           <div style={{
-            background: 'rgba(239,68,68,0.1)',
-            border: '1px solid rgba(239,68,68,0.3)',
-            borderRadius: '14px',
-            padding: '20px 24px',
-            textAlign: 'center',
+            background: 'rgba(204,68,51,0.06)',
+            border: '1px solid rgba(204,68,51,0.25)',
+            borderRadius: '14px', padding: '20px 24px', textAlign: 'center',
           }}>
-            <p style={{ color: '#f87171', fontSize: '14px', margin: '0 0 12px' }}>
+            <p style={{ color: '#CC4433', fontSize: '14px', margin: '0 0 12px' }}>
               Failed to load products: {error}
             </p>
             <button
               onClick={fetchProducts}
               style={{
-                background: 'transparent',
-                border: '1px solid #374151',
-                borderRadius: '8px',
-                color: '#9ca3af',
-                fontSize: '13px',
-                padding: '8px 16px',
-                cursor: 'pointer',
+                background: 'transparent', border: '1px solid #E4D8C4',
+                borderRadius: '8px', color: '#5C4A2A',
+                fontSize: '13px', padding: '8px 16px', cursor: 'pointer',
               }}
             >
               Try again
@@ -98,14 +78,14 @@ export default function Products() {
           </div>
         )}
 
-        {/* Empty state */}
+        {/* Empty */}
         {!loading && !error && products.length === 0 && (
           <div style={{ textAlign: 'center', padding: '80px 0' }}>
-            <p style={{ color: '#4b5563', fontSize: '16px' }}>No products available</p>
+            <p style={{ color: '#9C8A6A', fontSize: '16px' }}>No products available</p>
           </div>
         )}
 
-        {/* Product grid */}
+        {/* Grid */}
         {!loading && !error && products.length > 0 && (
           <>
             <div style={{
@@ -119,21 +99,16 @@ export default function Products() {
               ))}
             </div>
 
-            {/* Proceed to Buy */}
             <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
               <button
                 onClick={() => navigate('/cart')}
                 style={{
                   padding: '14px 36px',
-                  background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
-                  border: 'none',
-                  borderRadius: '14px',
-                  color: '#ffffff',
-                  fontSize: '15px',
-                  fontWeight: '700',
-                  letterSpacing: '1px',
-                  textTransform: 'uppercase',
+                  background: 'linear-gradient(135deg, #D4872A 0%, #B06018 100%)',
+                  border: 'none', borderRadius: '14px', color: '#ffffff',
+                  fontSize: '15px', fontWeight: '700', letterSpacing: '0.5px',
                   cursor: 'pointer',
+                  boxShadow: '0 4px 14px rgba(176,96,24,0.35)',
                 }}
               >
                 Proceed to Buy →
@@ -144,12 +119,7 @@ export default function Products() {
 
       </main>
 
-      {/* Spinner keyframe */}
-      <style>{`
-        @keyframes spin {
-          to { transform: rotate(360deg); }
-        }
-      `}</style>
+      <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
     </div>
   )
 }
